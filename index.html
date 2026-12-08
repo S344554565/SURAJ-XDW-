@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoMation APK</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #808080; /* Grey background */
+        }
+
+        /* Top Header */
+        .header {
+            background-color: #1a4b82;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .header-right {
+            background-color: #2a5d96;
+            border: 1px solid #4a7dab;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        /* Facebook Logo Area */
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 150px;
+        }
+        
+        .fb-logo {
+            width: 80px;
+            height: 80px;
+            background-color: #1a4b82;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 60px;
+            font-weight: bold;
+            font-family: 'Times New Roman', Times, serif;
+            padding-bottom: 5px;
+        }
+
+        /* Main White Panel */
+        .panel {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 0 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: white;
+            -webkit-text-stroke: 1px black;
+            text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+        }
+
+        /* File Upload Area */
+        .file-upload {
+            background-color: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            border: 1px solid #ddd;
+        }
+        
+        .file-upload:hover {
+            background-color: #e0e0e0;
+        }
+
+        .file-name {
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        /* Inputs */
+        .input-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            width: 48%;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 8px 0;
+            border: none;
+            border-bottom: 2px solid #1a4b82;
+            font-size: 16px;
+            outline: none;
+            background: transparent;
+        }
+
+        /* Start Button */
+        .start-btn {
+            width: 100%;
+            background-color: #1d6ef5;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .start-btn:active {
+            background-color: #155cc7;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #333;
+        }
+
+        .forgot-pass {
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .create-btn {
+            background: transparent;
+            color: #1a4b82;
+            border: 2px solid #1a4b82;
+            padding: 12px 40px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .meta-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a4b82;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div>AutoMation APK</div>
+        <div class="header-right">AutoMsg</div>
+    </div>
+
+    <!-- Logo -->
+    <div class="logo-container">
+        <div class="fb-logo">f</div>
+    </div>
+
+    <!-- Main Panel -->
+    <div class="panel">
+        <!-- Yahan Naam Change Kar Diya Gaya Hai -->
+        <div class="title">App by MR SURAJ</div>
+
+        <!-- File Upload -->
+        <input type="file" id="fileInput" accept=".txt" style="display: none;">
+        <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+            1. Choose TXT File
+        </div>
+        <div class="file-name" id="fileNameDisplay">No file loaded</div>
+
+        <!-- Inputs -->
+        <div class="input-row">
+            <div class="input-group">
+                <label>Delay (Seconds)</label>
+                <input type="number" value="20" id="delayInput">
+            </div>
+            <div class="input-group">
+                <label>Hater Name</label>
+                <input type="text" placeholder="Enter Name" id="nameInput">
+            </div>
+        </div>
+
+        <!-- Start Button -->
+        <button class="start-btn" onclick="startAutoMessage()">START AUTO MESSAGE</button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="forgot-pass">Forgotten password?</div>
+        <button class="create-btn">Create new account</button>
+        <div class="meta-logo">
+            <span style="font-size: 24px; margin-right: 5px;">&#8734;</span> Meta
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.getElementById('fileInput').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            const display = document.getElementById('fileNameDisplay');
+            if (file) {
+                display.textContent = file.name;
+            } else {
+                display.textContent = "No file loaded";
+            }
+        });
+
+        function startAutoMessage() {
+            const file = document.getElementById('fileInput').files[0];
+            const delay = document.getElementById('delayInput').value;
+            const haterName = document.getElementById('nameInput').value;
+
+            if (!file) {
+                alert("Please choose a TXT file first!");
+                return;
+            }
+            if (delay === "" || delay <= 0) {
+                alert("Please enter a valid delay in seconds!");
+                return;
+            }
+
+            alert(`Process Started!\n\nFile: ${file.name}\nDelay: ${delay} seconds\nTarget Name: ${haterName || 'Not specified'}\n\n(Note: Actual messaging automation needs backend integration or Android App permissions, which cannot be done in a simple web browser).`);
+        }
+    </script>
+
+</body>
+</html>
